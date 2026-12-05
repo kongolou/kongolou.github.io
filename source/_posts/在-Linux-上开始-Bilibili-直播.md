@@ -67,7 +67,7 @@ LX Music 可以导入本地歌曲播放，同时能够开放 API 调用[^4]。
 
 可以编写一个简单的音乐盒网页 `lx-mini-player.html`：
 
-```
+```html
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -223,7 +223,7 @@ LX Music 可以导入本地歌曲播放，同时能够开放 API 调用[^4]。
 
 进入 `lx-mini-player.html` 所在目录，通过 Python 内置模块在本地 23331 端口开启监听：
 
-```
+```bash
 python3 -m http.server 23331 --bind 127.0.0.1
 ```
 

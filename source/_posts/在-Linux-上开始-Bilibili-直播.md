@@ -217,7 +217,7 @@ LX Music 可以导入本地歌曲播放，同时能够开放 API 调用[^4]。
 </html>
 ```
 
-{% note infomation %}
+{% note info %}
 这里网页使用了 Maple Mono 字体，可自行替换。
 {% endnote %}
 
@@ -229,12 +229,12 @@ python3 -m http.server 23331 --bind 127.0.0.1
 
 在 OBS Studio 场景中引入浏览器源：`http://127.0.0.1:23331/lx-mini-player.html`，设置宽 320px，高 80px。
 
-{% note infomation %}
-这种方法可以规避浏览器源直接选择本地 HTML 文件引发的异常[^5]。
+{% note info %}
+这种方法可以规避浏览器源直接选择本地 HTML 文件引发的异常:
+[Browser Source appears to have incorrect prefix for Local Files](https://obsproject.com/forum/threads/browser-source-appears-to-have-incorrect-prefix-for-local-files.187002/#top#1)
 {% endnote %}
 
 [^1]: [如何成为主播](https://link.bilibili.com/p/help/index?id=4#/tools-tutorial)
 [^2]: [哔哩哔哩第三方开播权限问题排查指南](https://www.bilibili.com/blackboard/activity-pSrb2KQb6G.html)
 [^3]: [Setup Pulsoid](https://pulsoid.net/ui/welcome?section=get-started)
 [^4]: [开放 API 服务](https://lyswhut.github.io/lx-music-doc/desktop/open-api)
-[^5]: [Browser Source appears to have incorrect prefix for Local Files](https://obsproject.com/forum/threads/browser-source-appears-to-have-incorrect-prefix-for-local-files.187002/#top#1)

@@ -1,7 +1,7 @@
 ---
 title: Docker 杂记（三）TinyMediaManager 篇
 date: 2026-05-05 15:29:05
-updated:
+updated: 2026-12-26 11:35:01
 tags:
   - Docker
   - TinyMediaManager
@@ -77,44 +77,23 @@ services:
 初次使用 TinyMediaManager 需要完成向导配置，需要粘贴 TMDB API Key 时，得先粘贴到 NoVNC 左侧工具栏的剪切板上。
 申请 TMDB API Key 的教程可见：[【教程】如何申请TMDB（The Movie Database）API 密钥](https://www.ugnas.com/tutorial-detail/id-81.html)
 
-个人的 TinyMediaManager 配置规则包括：
+个人媒体目录结构：
 
-- 开启元数据刮削
-  - NFO 格式为 Jellyfin
-  - 首选语言：中文（zh-CN）-> 英文（en-US）-> 源语言
-- NFO 文件名
-  - 电影
-    - movie
-  - 剧集
-    - tvshow
-    - season
-    - <剧集文件名>
-- 开启艺术图片刮削
-  - 首选语言：源语言 -> 英文（en-US）-> 中文（zh-CN）-> 其他语言
-- 艺术图片文件名
-  - 电影
-    - 海报：poster
-    - 同人图：fanart
-    - 缩略图：thumb
-    - 其他：banner，discart，clearlogo，clearart，keyart
-  - 剧集
-    - 海报：poster，<季文件夹名>/seasonXX-poster
-    - 同人图：fanart，<季文件夹名>/seasonXX-fanart
-    - 缩略图：thumb，<季文件夹名>/seasonXX-thumb，<剧集文件名>-thumb
-    - 横幅图：banner，<季文件夹名>/seasonXX-banner
-    - 其他：characterart，discart，clearlogo，clearart，keyart
-- 关闭“预告片”和“字幕”刮削
-- 重命名规则
-  - 电影
-    - 电影文件夹名：${englishTitle} (${year}) [tmdbid-${showTmdb}]
-    - 电影文件名：${englishTitle}
-    - 使用 ASCII 字符代替非 ASCII 字符
-  - 剧集
-    - 剧集文件夹名：${showEnglishTitle} (${showYear}) [tmdbid-${showTmdb}]
-    - 季文件夹名：Season ${seasonNr2}
-    - 剧集文件名：S${seasonNr2}E${episodeNr2}
-    - 使用 ASCII 字符代替非 ASCII 字符
-- 后期处理
-  - 电影
-    - FFmpeg：/data/addons/ffmpeg -y -i poster.webp -q:v 2 poster.jpg
-    - Rename: /usr/bin/rename.ul .webp .jpg *.webp
+```plaintext
+media
+│── movies
+│   └── ${englishTitle} (${year}) {tmdb-${tmdb}}
+│       │── ${englishTitle}.ext
+│       │── ${englishTitle}.nfo
+│       │── poster.jpg
+│       └── fanart.jpg
+└── tvshows
+    └── ${showEnglishTitle} (${showYear}) {tmdb-${showTmdb}}
+        │── Season ${seasonNr2}
+        │   │── ${showEnglishTitle} S${seasonNr2}E${episodeNr2}.ext
+        │   │── ${showEnglishTitle} S${seasonNr2}E${episodeNr2}.nfo
+        │   └── season.nfo
+        │── tvshow.nfo
+        │── poster.jpg
+        └── fanart.jpg
+```

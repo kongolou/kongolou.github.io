@@ -1,7 +1,7 @@
 ---
 title: 在 Linux 上开始 Bilibili 直播
 date: 2026-12-05 14:31:02
-updated:
+updated: 2026-12-26 11:11:10
 tags:
   - Linux
   - OBS Studio
@@ -59,7 +59,7 @@ Linux 发行版不推荐预制二进制程序，最好的办法就是从源码�
 
 通过手机蓝牙连接受支持的心率采集器，Pulsoid 可以实现心率的实时显示。[^3]
 
-选择样式并在 OBS Studio 场景中引入浏览器源，设置宽 200px，高 100px。
+选择样式并在 OBS Studio 场景中引入浏览器源，设置宽 160px，高 80px。
 
 ### 音乐盒
 

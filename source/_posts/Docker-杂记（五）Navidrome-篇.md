@@ -128,7 +128,11 @@ cd ~/docker/navidrome
 podman compose up -d
 ```
 
-服务运行在 `http://127.0.0.1:4533`。
+加 `-d` 不会占用现在的终端，服务运行在 `http://127.0.0.1:4533`。
+
+关闭容器运行 `podman compose stop`，下次可通过 `podman compose start` 恢复。
+
+移除容器运行 `podman compose down`。
 
 ### GUI
 

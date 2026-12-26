@@ -33,7 +33,7 @@ abcjs:
 ---
 Kavita 是一个开源的图书管理系统，提供了一个简单易用的界面，可用于漫画作品的收藏与整理。
 
-这里采取了 linuxserver 提供的镜像，相比官方镜像，该镜像新增了宿主权限环境变量`PUID`和`PGID`的设置，并且将配置目录由`/kavita/config`迁移到了`config`[^1]：
+这里采取了 linuxserver 提供的镜像，相比官方镜像，该镜像新增了宿主权限环境变量 `PUID` 和 `PGID` 的设置，并且将配置目录由 `/kavita/config` 迁移到了 `config`[^1]：
 
 ```yaml
 services:

@@ -1,7 +1,7 @@
 ---
 title: Docker 杂记（三）TinyMediaManager 篇
 date: 2026-05-05 15:29:05
-updated: 2026-12-26 11:35:01
+updated: 2026-12-26 14:42:01
 tags:
   - Docker
   - TinyMediaManager
@@ -41,22 +41,20 @@ TinyMediaManager 是一款知名的影视刮削工具，用于从各大影视数
 家里 NAS 上使用的 Docker Compose 配置如下：
 
 ```yaml
-version: "2.1"
 services:
   tinymediamanager:
     image: tinymediamanager/tinymediamanager:latest
     container_name: tinymediamanager
     environment:
       - USER_ID=1000
-      - GROUP_ID=10
+      - GROUP_ID=1000
       - ALLOW_DIRECT_VNC=true
       - LC_ALL=en_US.UTF-8 # force UTF8
       - LANG=en_US.UTF-8   # force UTF8
       - PASSWORD=123456 
     volumes:
       - ./data:/data
-      - /home/kgl/media:/media
-      - /home/kgl/addons:/app/addons
+      - /volume1/media:/media
     ports:
       - 4000:4000 # Webinterface
       - 5900:5900 # VNC port      

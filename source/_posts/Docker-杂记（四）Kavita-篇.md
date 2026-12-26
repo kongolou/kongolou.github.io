@@ -1,7 +1,7 @@
 ---
 title: Docker 杂记（四）Kavita 篇
 date: 2026-08-09 12:46:19
-updated:
+updated: 2026-12-26 16:32:02
 tags:
   - Docker
   - Kavita
@@ -31,29 +31,31 @@ highlight_shrink:
 aside:
 abcjs:
 ---
-Kavita 是一个开源的图书管理系统，提供了一个简单易用的界面，可用于收藏漫画作品的整理。
+Kavita 是一个开源的图书管理系统，提供了一个简单易用的界面，可用于漫画作品的收藏与整理。
 
-根据官方指导的部署指令[^1]，作 Compose 配置如下：
+这里采取了 linuxserver 提供的镜像，相比官方镜像，该镜像新增了宿主权限环境变量`PUID`和`PGID`的设置，并且将配置目录由`/kavita/config`迁移到了`config`[^1]：
 
 ```yaml
 services:
   kavita:
-    image: jvmilazz0/kavita:latest
+    image: linuxserver/kavita:latest
     container_name: kavita
     volumes:
-      - /home/kgl/manga:/manga
-      - ./data:/kavita/config
+      - /volume1/media:/data:ro
+      - ./config:/config
     environment:
+      - PUID=1000
+      - PGID=1000
       - TZ=Asia/Shanghai
     ports:
-      - "15000:5000"
+      - "5000:5000"
     restart: unless-stopped
 ```
 
-其中，漫画目录应组织为 `manga/漫画名/漫画名-v卷序号.cbz` 之类的格式[^2]。
+理想的漫画目录结构为：`Library Root/Series Name/Series Name-v01.cbz`[^2]。
 
-另外，建议在所有的漫画归档文件（如 CBZ）中嵌入 ComicInfo.xml 元数据文件[^3]以方便管理。
+建议在所有的漫画归档文件（如 CBZ）中嵌入 ComicInfo.xml 元数据文件[^3]以方便管理。
 
-[^1]: [Kavita Wiki - Docker Install](https://wiki.kavitareader.com/installation/docker/)
+[^1]: [kavita - LinuxServer.io](https://docs.linuxserver.io/images/docker-kavita/)
 [^2]: [Kavita Wiki - Library Scanner](https://wiki.kavitareader.com/guides/scanner/)
 [^3]: [Kavita Wiki - Comics and Manga Metadata](https://wiki.kavitareader.com/guides/metadata/comics/)
